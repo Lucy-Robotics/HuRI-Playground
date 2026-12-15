@@ -10,7 +10,10 @@ from .gateway import create_app
 
 
 def main() -> int:
-    logging.basicConfig(level=logging.INFO)
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
+    )
     uvicorn.run(
         create_app(),
         host=os.environ.get("PLAYGROUND_HOST", "127.0.0.1"),
